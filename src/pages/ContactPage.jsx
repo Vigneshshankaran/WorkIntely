@@ -1,10 +1,19 @@
 import React, { useState } from 'react';
-import { Mail, Send, CheckCircle } from 'lucide-react';
+import { useForm, ValidationError } from '@formspree/react';
+import { Mail, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import Seo from '../components/Seo';
+import { GENERAL_EMAIL } from '../data/pricingPlans';
 import './ContactPage.css';
 
+/* Set in Vercel (and a local .env.local) once you have a Formspree form —
+   see the project README for the exact steps. Just the form ID (the part
+   after /f/ in the endpoint URL), not the full URL — useForm builds the
+   request itself. Not a secret: Formspree's own React SDK is meant to run
+   client-side with this value visible in the bundle. */
+const FORMSPREE_FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID;
+
 export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
   const [formData, setFormData] = useState({
     fullName: '',
     workEmail: '',
@@ -13,12 +22,7 @@ export default function ContactPage() {
     message: ''
   });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (formData.fullName && formData.workEmail && formData.message) {
-      setSubmitted(true);
-    }
-  };
+  const notConfigured = !FORMSPREE_FORM_ID;
 
   return (
     <section className="contact-page section-1440">
@@ -43,8 +47,8 @@ export default function ContactPage() {
               
               <div className="reach-email-row">
                 <Mail size={16} className="reach-icon" />
-                <a href="mailto:connect@workintel.ai" className="email-link">
-                  connect@workintel.ai
+                <a href={`mailto:${GENERAL_EMAIL}`} className="email-link">
+                  {GENERAL_EMAIL}
                 </a>
               </div>
 
@@ -85,21 +89,43 @@ export default function ContactPage() {
 
           {/* Right Column: Form Card */}
           <div className="contact-right-card">
-            {submitted ? (
+            {state.succeeded ? (
               <div className="contact-success">
                 <CheckCircle size={48} className="success-check-icon" />
                 <h3>Thank You, {formData.fullName}!</h3>
                 <p>We've received your request. A WorkIntel advisor will be in touch with you shortly at {formData.workEmail}.</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="talk-form">
-                
+              <form
+                onSubmit={(e) => {
+                  if (notConfigured) {
+                    e.preventDefault();
+                    console.error('VITE_FORMSPREE_FORM_ID is not set — see README for setup.');
+                    return;
+                  }
+                  handleSubmit(e);
+                }}
+                className="talk-form"
+              >
+                {(notConfigured || state.errors?.getFormErrors().length > 0) && (
+                  <div className="form-error-msg">
+                    <AlertCircle size={16} />
+                    <span>
+                      Something went wrong sending your message. Please try again, or reach us
+                      directly at <a href={`mailto:${GENERAL_EMAIL}`}>{GENERAL_EMAIL}</a>.
+                    </span>
+                  </div>
+                )}
+
+                <input type="hidden" name="_subject" value="New WorkIntel contact form submission" />
+
                 {/* Field Grid: 2 Columns for inputs */}
                 <div className="form-fields-grid">
                   <div className="form-field">
                     <label htmlFor="cf-name">Full Name*</label>
                     <input
                       id="cf-name"
+                      name="fullName"
                       type="text"
                       required
                       autoComplete="name"
@@ -107,12 +133,14 @@ export default function ContactPage() {
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     />
+                    <ValidationError prefix="Full Name" field="fullName" errors={state.errors} className="field-error-msg" />
                   </div>
 
                   <div className="form-field">
                     <label htmlFor="cf-email">Work Email*</label>
                     <input
                       id="cf-email"
+                      name="email"
                       type="email"
                       required
                       autoComplete="email"
@@ -120,12 +148,14 @@ export default function ContactPage() {
                       value={formData.workEmail}
                       onChange={(e) => setFormData({ ...formData, workEmail: e.target.value })}
                     />
+                    <ValidationError prefix="Email" field="email" errors={state.errors} className="field-error-msg" />
                   </div>
 
                   <div className="form-field">
                     <label htmlFor="cf-company">Company*</label>
                     <input
                       id="cf-company"
+                      name="company"
                       type="text"
                       required
                       autoComplete="organization"
@@ -133,18 +163,21 @@ export default function ContactPage() {
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     />
+                    <ValidationError prefix="Company" field="company" errors={state.errors} className="field-error-msg" />
                   </div>
 
                   <div className="form-field">
                     <label htmlFor="cf-teamsize">Team Size*</label>
                     <input
                       id="cf-teamsize"
+                      name="teamSize"
                       type="text"
                       required
                       placeholder="e.g. 200–500"
                       value={formData.teamSize}
                       onChange={(e) => setFormData({ ...formData, teamSize: e.target.value })}
                     />
+                    <ValidationError prefix="Team Size" field="teamSize" errors={state.errors} className="field-error-msg" />
                   </div>
                 </div>
 
@@ -153,18 +186,20 @@ export default function ContactPage() {
                   <label htmlFor="cf-message">What are you looking to solve?*</label>
                   <textarea
                     id="cf-message"
+                    name="message"
                     required
                     rows="4"
                     placeholder="Tell us about your talent management needs..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   ></textarea>
+                  <ValidationError prefix="Message" field="message" errors={state.errors} className="field-error-msg" />
                 </div>
 
                 {/* Submit Button */}
-                <button type="submit" className="talk-submit-btn">
+                <button type="submit" className="talk-submit-btn" disabled={notConfigured || state.submitting}>
                   <Send size={16} />
-                  <span>Submit</span>
+                  <span>{state.submitting ? 'Sending…' : 'Submit'}</span>
                 </button>
               </form>
             )}

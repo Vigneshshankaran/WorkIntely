@@ -235,6 +235,7 @@
 @media (max-width: 480px) {
   .promora-nav-columns {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
   .promora-legal-row {
     flex-direction: column;

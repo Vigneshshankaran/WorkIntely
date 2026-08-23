@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import gsap from 'gsap';
-import WiWordmark from '../components/WiWordmark';
+import WiBadgeMark from '../components/WiBadgeMark';
 import Seo from '../components/Seo';
 import { productPages } from '../data/productPages';
 import { wiTalentsDetail } from '../data/wiTalentsContent';
@@ -148,7 +148,7 @@ export default function ProductPage({ productId }) {
               {detail?.overlay && (
                 <div className="wt-visual-overlay">
                   <span className="wt-visual-title">
-                    <WiWordmark className="wt-visual-mark" />
+                    <WiBadgeMark className="wt-visual-mark" />
                     {detail.overlay.title}
                   </span>
                   <p className="wt-visual-tagline">{detail.overlay.tagline}</p>

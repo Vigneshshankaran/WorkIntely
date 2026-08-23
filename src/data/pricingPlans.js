@@ -5,8 +5,10 @@
    Rules, Shift Scheduling, Payroll, Benefits Enrolment, Wage & Tax Compliance)
    are deliberately left out until they are packaged. */
 
-export const SALES_EMAIL = 'sales@workintel.ai';
-export const GENERAL_EMAIL = 'connect@workintel.ai';
+/* Consolidated to one inbox for now, per explicit instruction — swap back to
+   separate sales@/connect@workintel.ai addresses once those are live. */
+export const SALES_EMAIL = 'connect@workintely.com';
+export const GENERAL_EMAIL = 'connect@workintely.com';
 
 export const pricingProducts = [
   {
