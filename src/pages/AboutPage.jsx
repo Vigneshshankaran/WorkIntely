@@ -137,7 +137,7 @@ export default function AboutPage() {
       </section>
 
       {/* What makes WorkIntel different */}
-      <section className="about-difference section-light section-1440">
+      <section id="difference" className="about-difference section-light section-1440">
         <div className="container">
           <div className="about-section-head">
             <h2 className="about-section-title">What Makes WorkIntel Different?</h2>

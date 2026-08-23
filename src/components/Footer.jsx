@@ -1,18 +1,25 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useForm } from '@formspree/react';
 import Logo from './Logo';
 import './Footer.css';
 
+/* Reuses the general contact form (see ContactPage.jsx) — a newsletter
+   signup doesn't need its own Formspree form, just a distinct subject line
+   so it's identifiable in the inbox alongside real contact messages. */
+const FORMSPREE_FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID;
+
 export default function Footer() {
   const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+  const [state, handleFormspreeSubmit] = useForm(FORMSPREE_FORM_ID);
 
   const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setEmail('');
+    if (!FORMSPREE_FORM_ID) {
+      e.preventDefault();
+      console.error('VITE_FORMSPREE_FORM_ID is not set — see README for setup.');
+      return;
     }
+    handleFormspreeSubmit(e);
   };
 
   return (
@@ -37,14 +44,16 @@ export default function Footer() {
             </h3>
 
             {/* Newsletter Input Box */}
-            {subscribed ? (
+            {state.succeeded ? (
               <div className="promora-success-msg">
                 ✓ Thank you for joining WorkIntel!
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="promora-newsletter">
+                <input type="hidden" name="_subject" value="New WorkIntel newsletter signup" />
                 <input
                   type="email"
+                  name="email"
                   required
                   placeholder="Your Email"
                   aria-label="Email address"
@@ -53,27 +62,45 @@ export default function Footer() {
                   onChange={(e) => setEmail(e.target.value)}
                   className="promora-input"
                 />
-                <button type="submit" className="promora-submit-btn">
-                  Join
+                <button type="submit" className="promora-submit-btn" disabled={state.submitting}>
+                  {state.submitting ? '…' : 'Join'}
                 </button>
               </form>
             )}
           </div>
 
-          {/* Right Columns: Nav Links */}
+          {/* Right Columns: Nav Links — mirrors the navbar's own destinations. */}
           <div className="promora-nav-columns">
             <div className="promora-col">
-              <h4 className="promora-col-title">Company</h4>
+              <h4 className="promora-col-title">Platform</h4>
               <ul className="promora-links">
-                <li><Link to="/about">About Us</Link></li>
+                <li><Link to="/">Platform</Link></li>
+                <li><Link to="/pricing">Pricing</Link></li>
               </ul>
             </div>
 
             <div className="promora-col">
-              <h4 className="promora-col-title">Products</h4>
+              <h4 className="promora-col-title">Product</h4>
               <ul className="promora-links">
                 <li><Link to="/WiTalents">WiTalents</Link></li>
                 <li><Link to="/WiPeople">WiPeople</Link></li>
+              </ul>
+            </div>
+
+            <div className="promora-col">
+              <h4 className="promora-col-title">Company</h4>
+              <ul className="promora-links">
+                <li><Link to="/about">About Us</Link></li>
+                <li><Link to="/about#difference">What Makes WorkIntel Different?</Link></li>
+                <li><Link to="/contact">Connect Wi</Link></li>
+              </ul>
+            </div>
+
+            <div className="promora-col">
+              <h4 className="promora-col-title">Login</h4>
+              <ul className="promora-links">
+                <li><Link to="/business-login">Business Login</Link></li>
+                <li><Link to="/candidate-login">Candidate Login</Link></li>
               </ul>
             </div>
           </div>

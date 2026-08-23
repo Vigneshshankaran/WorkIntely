@@ -88,10 +88,10 @@
   color: #ffffff;
 }
 
-/* Sized to the text's cap height, not its full font-size — at 0.8em it read
-   as large as the word itself; a logomark should sit a step smaller. */
+/* A circular badge reads smaller than a wide wordmark at the same height,
+   so it can sit closer to the text's full font-size without overpowering it. */
 .wt-visual-mark {
-  height: 0.56em;
+  height: 0.9em;
   width: auto;
   flex: 0 0 auto;
 }

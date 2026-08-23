@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, Sparkles, Plus, CheckCircle } from 'lucide-react';
+import { useForm, ValidationError } from '@formspree/react';
+import { ArrowRight, Check, Sparkles, Plus, CheckCircle, AlertCircle } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Seo from '../components/Seo';
@@ -16,6 +17,10 @@ import './PricingPage.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/* Reuses the general contact form for now — see ContactPage.jsx. Swap to a
+   dedicated sales-form ID later without touching this component. */
+const FORMSPREE_FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID;
+
 const emptyForm = {
   fullName: '',
   workEmail: '',
@@ -30,7 +35,7 @@ export default function PricingPage() {
   const [activeProductId, setActiveProductId] = useState(pricingProducts[0].id);
   const [openFaqId, setOpenFaqId] = useState(pricingFaqs[0].id);
   const [form, setForm] = useState(emptyForm);
-  const [submitted, setSubmitted] = useState(false);
+  const [state, handleFormspreeSubmit] = useForm(FORMSPREE_FORM_ID);
   const plansRef = useRef(null);
   const isFirstRender = useRef(true);
 
@@ -64,8 +69,12 @@ export default function PricingPage() {
   const setField = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    if (form.fullName && form.workEmail) setSubmitted(true);
+    if (!FORMSPREE_FORM_ID) {
+      e.preventDefault();
+      console.error('VITE_FORMSPREE_FORM_ID is not set — see README for setup.');
+      return;
+    }
+    handleFormspreeSubmit(e);
   };
 
   return (
@@ -243,7 +252,7 @@ export default function PricingPage() {
             Fill this in and our team will reach out with pricing tailored to your business.
           </p>
 
-          {submitted ? (
+          {state.succeeded ? (
             <div className="pricing-form-card pricing-form-success" role="status">
               <CheckCircle size={28} />
               <h3>Thanks — we&apos;ve got your details.</h3>
@@ -254,11 +263,24 @@ export default function PricingPage() {
             </div>
           ) : (
             <form className="pricing-form-card" onSubmit={handleSubmit}>
+              {!FORMSPREE_FORM_ID && (
+                <div className="pricing-form-error">
+                  <AlertCircle size={16} />
+                  <span>
+                    Something went wrong sending your details. Please try again, or email us
+                    directly at <a href={`mailto:${SALES_EMAIL}`}>{SALES_EMAIL}</a>.
+                  </span>
+                </div>
+              )}
+
+              <input type="hidden" name="_subject" value="New WorkIntel pricing/sales enquiry" />
+
               <div className="pricing-field-row">
                 <label className="pricing-field">
                   <span>Full Name</span>
                   <input
                     type="text"
+                    name="fullName"
                     required
                     placeholder="Jordan Patel"
                     value={form.fullName}
@@ -270,6 +292,7 @@ export default function PricingPage() {
                   <span>Work Email</span>
                   <input
                     type="email"
+                    name="email"
                     required
                     placeholder="jordan@yourcompany.com"
                     value={form.workEmail}
@@ -283,6 +306,7 @@ export default function PricingPage() {
                   <span>Company Name</span>
                   <input
                     type="text"
+                    name="company"
                     placeholder="Acme Staffing Pvt. Ltd."
                     value={form.company}
                     onChange={setField('company')}
@@ -293,6 +317,7 @@ export default function PricingPage() {
                   <span>Phone Number</span>
                   <input
                     type="tel"
+                    name="phone"
                     placeholder="+91 98765 43210"
                     value={form.phone}
                     onChange={setField('phone')}
@@ -302,7 +327,7 @@ export default function PricingPage() {
 
               <label className="pricing-field">
                 <span>Which product are you interested in?</span>
-                <select value={form.product} onChange={setField('product')}>
+                <select name="product" value={form.product} onChange={setField('product')}>
                   <option value="">Select a product</option>
                   {enquiryProducts.map((name) => (
                     <option key={name} value={name}>{name}</option>
@@ -312,7 +337,7 @@ export default function PricingPage() {
 
               <label className="pricing-field">
                 <span>Approximate Team Size</span>
-                <select value={form.teamSize} onChange={setField('teamSize')}>
+                <select name="teamSize" value={form.teamSize} onChange={setField('teamSize')}>
                   {teamSizes.map((size) => (
                     <option key={size} value={size}>{size}</option>
                   ))}
@@ -322,6 +347,7 @@ export default function PricingPage() {
               <label className="pricing-field">
                 <span>Anything we should know?</span>
                 <textarea
+                  name="notes"
                   rows={4}
                   placeholder="e.g. We're a staffing agency placing candidates across two cities..."
                   value={form.notes}
@@ -329,8 +355,8 @@ export default function PricingPage() {
                 />
               </label>
 
-              <button type="submit" className="btn btn-primary pricing-submit">
-                <span>Send my details</span>
+              <button type="submit" className="btn btn-primary pricing-submit" disabled={state.submitting}>
+                <span>{state.submitting ? 'Sending…' : 'Send my details'}</span>
                 <ArrowRight size={16} />
               </button>
             </form>

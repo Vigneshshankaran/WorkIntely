@@ -234,6 +234,11 @@
   text-decoration: underline;
 }
 
+.field-error-msg {
+  font-size: 0.8rem;
+  color: #dc2626;
+}
+
 .contact-success {
   text-align: center;
   padding: 48px 16px;
