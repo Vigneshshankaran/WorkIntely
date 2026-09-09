@@ -156,7 +156,7 @@ export default function PlatformBento() {
                 <p className="nia-card-desc">
                   Optimize financial planning, accounting, and expense operations.
                 </p>
-                <Link to="/solution" className="nia-card-link">
+                <Link to="/WiBooks" className="nia-card-link">
                   <span>Learn More</span>
                   <ArrowRight size={14} />
                 </Link>
