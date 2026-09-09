@@ -1,9 +1,10 @@
 /* Content for the Wi product pages. Each entry drives one route through
    ProductPage; the layout is fixed, only this data changes.
 
-   Wi Talents is complete. The other five carry `TODO —` placeholders: their
-   taglines are the real ones from the product grid, everything else is waiting
-   on copy. Search this file for "TODO" to find every slot left to fill. */
+   WiTalents, WiPeople, and WiBooks are complete. WiGrow, WiPerform, and
+   WiSales still carry `TODO —` placeholders: their taglines are the real
+   ones from the product grid, everything else is waiting on copy. Search
+   this file for "TODO" to find every slot left to fill. */
 
 import {
   ListChecks,
@@ -23,7 +24,12 @@ import {
   Wallet,
   BrainCircuit,
   ShieldCheck,
-  Layers
+  Layers,
+  BellRing,
+  ArrowLeftRight,
+  AlertTriangle,
+  Receipt,
+  Search
 } from 'lucide-react';
 /* Photography comes from Unsplash's CDN — free to hotlink, and one distinct
    shot per product so no image repeats across the site. Swap any `unsplash(id)`
@@ -249,11 +255,68 @@ export const productPages = {
     'Two professionals shaking hands after closing a deal'
   ),
 
-  WiBooks: draftProduct(
-    'Wi Books',
-    Wallet,
-    'Optimize financial planning, accounting, and expense operations.',
-    IMAGES.books,
-    'Financial statements and a calculator on a desk'
-  )
+  /* Slider content from the WiBooks Overview — Intelligence & Automation document. */
+  WiBooks: {
+    name: 'Wi Books',
+    eyebrow: 'Wi Books',
+    icon: Wallet,
+    tagline: 'Optimize financial planning, accounting, and expense operations.',
+    platform: {
+      title: ['From Approved Hours to ', { accent: 'Reconciled Cash' }, ' — Intelligently.'],
+      description:
+        'WiBooks is the financial engine of the Wi Suite — the product that turns approved hours and delivered work into invoiced revenue and collected cash, without a single manual re-entry along the way. It closes the gap most staffing and service businesses feel most acutely: the disconnect between operational data and financial data.',
+      image: IMAGES.books,
+      imageAlt: 'Financial statements and a calculator on a desk'
+    },
+    audiences: [
+      { id: 'finance-teams', icon: Users, title: 'Finance Teams', description: 'Predictive cash flow forecasting and automated reconciliation, not manual detective work.' },
+      { id: 'staffing-service', icon: Briefcase, title: 'Staffing & Service Businesses', description: 'Approved work flows straight into an invoice — accurate, on time, margin visible.' }
+    ],
+    capabilities: [
+      {
+        id: 'cashflow-forecasting',
+        icon: TrendingUp,
+        title: 'Predictive Cash Flow Forecasting',
+        description:
+          "WiBooks projects your future cash position using outstanding AR aging and each client's real historical payment behavior — not just invoice due dates. See what your cash position will likely look like in 30 or 60 days, not just what's owed today."
+      },
+      {
+        id: 'reminder-timing',
+        icon: BellRing,
+        title: 'Smart Payment Reminder Timing',
+        description:
+          'Instead of firing reminders on a fixed schedule, WiBooks learns when each client actually tends to pay and times follow-ups accordingly — reducing reminder fatigue for reliable clients while escalating earlier for slow-paying accounts.'
+      },
+      {
+        id: 'payment-matching',
+        icon: ArrowLeftRight,
+        title: 'AI-Powered Payment Matching',
+        description:
+          'Incoming payments are automatically matched to open invoices, even when a client pays in batches, partially, or references a different invoice number than expected — eliminating the manual detective work reconciliation usually demands.',
+        featured: true
+      },
+      {
+        id: 'margin-alerts',
+        icon: AlertTriangle,
+        title: 'Margin Erosion Alerts',
+        description:
+          'WiBooks proactively flags placements or accounts where actual margin is trending below target — because of unbilled hours, a rate mismatch, or scope creep — before it shows up as a surprise at month-end.'
+      },
+      {
+        id: 'expense-categorization',
+        icon: Receipt,
+        title: 'Automated Expense Categorization',
+        description:
+          'Expenses and bank transactions are automatically categorized against your chart of accounts using pattern recognition from prior categorizations, cutting down the manual coding that eats up bookkeeping time.'
+      },
+      {
+        id: 'anomaly-detection',
+        icon: Search,
+        title: 'Anomaly Detection on Expenses',
+        description:
+          "Unusual expense submissions — amounts, categories, or frequencies that break from a person's normal pattern — are flagged for review before approval, adding a layer of control without adding a manual step."
+      }
+    ]
+    /* No end-to-end process flow in the source document — the slider skips that slide. */
+  }
 };

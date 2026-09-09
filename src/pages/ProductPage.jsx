@@ -7,13 +7,15 @@ import Seo from '../components/Seo';
 import { productPages } from '../data/productPages';
 import { wiTalentsDetail } from '../data/wiTalentsContent';
 import { wiPeopleDetail } from '../data/wiPeopleContent';
+import { wiBooksDetail } from '../data/wiBooksContent';
 import { softwareApplicationJsonLd } from '../data/structuredData';
 import './ProductPage.css';
 
 /* Long-form content sits below the hero, for the products that have it. */
 const productDetails = {
   WiTalents: wiTalentsDetail,
-  WiPeople: wiPeopleDetail
+  WiPeople: wiPeopleDetail,
+  WiBooks: wiBooksDetail
 };
 
 /* Hero chips that jump to those sections. */
