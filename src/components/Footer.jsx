@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from '@formspree/react';
 import Logo from './Logo';
+import { MARKETING_EMAIL } from '../data/pricingPlans';
 import './Footer.css';
 
 /* Reuses the general contact form (see ContactPage.jsx) — a newsletter
@@ -67,6 +68,11 @@ export default function Footer() {
                 </button>
               </form>
             )}
+
+            <p className="promora-marketing-note">
+              Marketing &amp; partnerships:{' '}
+              <a href={`mailto:${MARKETING_EMAIL}`}>{MARKETING_EMAIL}</a>
+            </p>
           </div>
 
           {/* Right Columns: Nav Links — mirrors the navbar's own destinations. */}

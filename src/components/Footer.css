@@ -108,6 +108,21 @@
   background: var(--primary-hover);
 }
 
+.promora-marketing-note {
+  font-size: 0.82rem;
+  color: var(--ondark-faint);
+}
+
+.promora-marketing-note a {
+  color: var(--ondark-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.promora-marketing-note a:hover {
+  color: var(--white);
+}
+
 .promora-success-msg {
   font-size: 0.9rem;
   color: var(--primary);
