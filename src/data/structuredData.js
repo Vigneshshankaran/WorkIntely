@@ -9,7 +9,7 @@ export const organizationJsonLd = {
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/wi%20Logo%20(1).png`,
-  email: 'connect@workintely.com',
+  email: 'wi-connect@workintely.com',
   sameAs: []
 };
 

@@ -5,10 +5,11 @@
    Rules, Shift Scheduling, Payroll, Benefits Enrolment, Wage & Tax Compliance)
    are deliberately left out until they are packaged. */
 
-/* Consolidated to one inbox for now, per explicit instruction — swap back to
-   separate sales@/connect@workintel.ai addresses once those are live. */
-export const SALES_EMAIL = 'connect@workintely.com';
-export const GENERAL_EMAIL = 'connect@workintely.com';
+/* One inbox per audience: Contact page → connect, Pricing lead form → sales,
+   footer newsletter → marketing. */
+export const GENERAL_EMAIL = 'wi-connect@workintely.com';
+export const SALES_EMAIL = 'Wi-Sales@workintely.com';
+export const MARKETING_EMAIL = 'Wi-Marketing@workintely.com';
 
 export const pricingProducts = [
   {
