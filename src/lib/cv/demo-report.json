@@ -1,0 +1,413 @@
+{
+ "report": {
+  "candidate": {
+   "headline": "Senior Operations Manager",
+   "current_title": "Senior Operations Manager",
+   "years_experience_estimate": 10,
+   "has_summary": true
+  },
+  "extraction": {
+   "roles": [],
+   "education": [],
+   "technical_skills": [
+    "sql",
+    "forecasting"
+   ],
+   "functional_skills": [
+    "project management",
+    "stakeholder management",
+    "operations"
+   ],
+   "soft_skills": [
+    "leadership",
+    "communication"
+   ],
+   "tools": [
+    "excel",
+    "quickbooks"
+   ],
+   "certifications": [
+    "PMP certification, 2019"
+   ],
+   "measurable_achievements": [
+    "Led a team of 12 coordinators and reduced time-to-invoice by 35% across 40 clients.",
+    "Built an Excel and QuickBooks forecasting model that improved cash collection by 18%.",
+    "Managed projects for 25 clients and delivered onboarding for 60 new hires."
+   ]
+  },
+  "categories": [
+   {
+    "key": "structure",
+    "score": 100,
+    "rationale": "Based on which standard sections and contact details were found.",
+    "improvements": []
+   },
+   {
+    "key": "ats",
+    "score": 95,
+    "rationale": "Based on layout signals read from the file itself.",
+    "improvements": []
+   },
+   {
+    "key": "summary",
+    "score": 75,
+    "rationale": "A summary exists; scored on length, experience and skills mentioned.",
+    "improvements": [
+     "Mention your years of experience and 2–3 key skills."
+    ]
+   },
+   {
+    "key": "experience",
+    "score": 65,
+    "rationale": "11 statements reviewed: 3 action-led, 3 with figures, 2 duty-style.",
+    "improvements": [
+     "Start bullets with action verbs.",
+     "Add true figures to show impact."
+    ]
+   },
+   {
+    "key": "skills",
+    "score": 81,
+    "rationale": "9 recognised skills found; 0 listed without supporting examples.",
+    "improvements": []
+   },
+   {
+    "key": "relevance",
+    "score": 55,
+    "rationale": "Length about 125 words.",
+    "improvements": []
+   }
+  ],
+  "strengths": [
+   {
+    "title": "Quantified achievements",
+    "detail": "3 statement(s) include measurable results.",
+    "evidence": "Led a team of 12 coordinators and reduced time-to-invoice by 35% across 40 clients."
+   },
+   {
+    "title": "Clear skill set",
+    "detail": "9 recognised skills and tools identified.",
+    "evidence": "Excel, QuickBooks, project management, leadership, forecasting, SQL, stakeholder management"
+   },
+   {
+    "title": "Action-led bullet points",
+    "detail": "3 statements start with strong action verbs.",
+    "evidence": "Led a team of 12 coordinators and reduced time-to-invoice by 35% across 40 clients."
+   }
+  ],
+  "improvement_areas": [
+   {
+    "title": "Replace duty-style wording",
+    "detail": "2 statement(s) describe duties, not results.",
+    "evidence": "Responsible for weekly reporting and client communication."
+   }
+  ],
+  "top_recommendation": "Replace duty-style wording: 2 statement(s) describe duties, not results.",
+  "structure": {
+   "findings": [
+    {
+     "type": "positive",
+     "title": "Email address present",
+     "detail": "Recruiters can contact you.",
+     "evidence": "priya.nair@example.com",
+     "section": "Contact"
+    },
+    {
+     "type": "positive",
+     "title": "Phone number present",
+     "detail": "A contact number is included.",
+     "evidence": "+91 98765 43210",
+     "section": "Contact"
+    },
+    {
+     "type": "positive",
+     "title": "Summary section found",
+     "detail": "Your CV opens with a profile.",
+     "evidence": "Operations leader with 9+ years of experience in staffing and service businesses, skilled in stakeholder management, forecasting and process improvement.",
+     "section": "Summary"
+    },
+    {
+     "type": "positive",
+     "title": "Experience section found",
+     "detail": "Work history is clearly labelled.",
+     "evidence": "Operations leader with 9+ years of experience in staffing and service businesses, skilled in stakeholder management, forecasting and process improvement.",
+     "section": "Experience"
+    },
+    {
+     "type": "positive",
+     "title": "Education section found",
+     "detail": "Education is clearly labelled.",
+     "evidence": "Education",
+     "section": "Education"
+    }
+   ]
+  },
+  "ats": {
+   "findings": [
+    {
+     "type": "positive",
+     "title": "No tables detected",
+     "detail": "Plain layout is easier for ATS systems to read.",
+     "evidence": "Not found in CV",
+     "section": "Layout"
+    },
+    {
+     "type": "positive",
+     "title": "Single-column reading order",
+     "detail": "Content reads top to bottom.",
+     "evidence": "Not found in CV",
+     "section": "Layout"
+    },
+    {
+     "type": "positive",
+     "title": "No header/footer text issues",
+     "detail": "Key information sits in the main body.",
+     "evidence": "Not found in CV",
+     "section": "Layout"
+    },
+    {
+     "type": "uncertain",
+     "title": "ATS systems differ",
+     "detail": "This is general compatibility guidance, not a guaranteed employer result.",
+     "evidence": "Not found in CV",
+     "section": "General"
+    }
+   ]
+  },
+  "summary": {
+   "assessment": "A summary section is present.",
+   "findings": [],
+   "improved_example": null
+  },
+  "experience": {
+   "roles": [
+    {
+     "title": "Work experience",
+     "company": "All roles",
+     "dates": "2016 – Present",
+     "assessment": "3 action-led and 3 quantified statements found.",
+     "findings": [
+      {
+       "type": "positive",
+       "title": "Measurable outcome",
+       "detail": "Quantified results show impact.",
+       "evidence": "Led a team of 12 coordinators and reduced time-to-invoice by 35% across 40 clients.",
+       "section": "Work experience"
+      },
+      {
+       "type": "positive",
+       "title": "Measurable outcome",
+       "detail": "Quantified results show impact.",
+       "evidence": "Built an Excel and QuickBooks forecasting model that improved cash collection by 18%.",
+       "section": "Work experience"
+      },
+      {
+       "type": "positive",
+       "title": "Measurable outcome",
+       "detail": "Quantified results show impact.",
+       "evidence": "Managed projects for 25 clients and delivered onboarding for 60 new hires.",
+       "section": "Work experience"
+      },
+      {
+       "type": "issue",
+       "title": "Duty-style wording",
+       "detail": "Starts with a responsibility phrase rather than an outcome.",
+       "evidence": "Responsible for weekly reporting and client communication.",
+       "section": "Work experience"
+      },
+      {
+       "type": "issue",
+       "title": "Duty-style wording",
+       "detail": "Starts with a responsibility phrase rather than an outcome.",
+       "evidence": "Helped with payroll queries and vendor coordination.",
+       "section": "Work experience"
+      }
+     ],
+     "rewrite_examples": [
+      {
+       "before": "Responsible for weekly reporting and client communication.",
+       "after": "Delivered weekly reporting and client communication. — [add result/figure if accurate]",
+       "note": "Lead with an action verb and the outcome. Only add figures that are true."
+      },
+      {
+       "before": "Helped with payroll queries and vendor coordination.",
+       "after": "Delivered with payroll queries and vendor coordination. — [add result/figure if accurate]",
+       "note": "Lead with an action verb and the outcome. Only add figures that are true."
+      }
+     ]
+    }
+   ]
+  },
+  "skills": {
+   "supported": [
+    {
+     "skill": "sql",
+     "evidence": "Excel, QuickBooks, project management, leadership, forecasting, SQL, stakeholder management"
+    },
+    {
+     "skill": "forecasting",
+     "evidence": "Operations leader with 9+ years of experience in staffing and service businesses, skilled in stakeholder management, forecasting and process improvement."
+    },
+    {
+     "skill": "excel",
+     "evidence": "Built an Excel and QuickBooks forecasting model that improved cash collection by 18%."
+    },
+    {
+     "skill": "quickbooks",
+     "evidence": "Built an Excel and QuickBooks forecasting model that improved cash collection by 18%."
+    },
+    {
+     "skill": "project management",
+     "evidence": "Excel, QuickBooks, project management, leadership, forecasting, SQL, stakeholder management"
+    },
+    {
+     "skill": "stakeholder management",
+     "evidence": "Operations leader with 9+ years of experience in staffing and service businesses, skilled in stakeholder management, forecasting and process improvement."
+    },
+    {
+     "skill": "operations",
+     "evidence": "Senior Operations Manager"
+    },
+    {
+     "skill": "leadership",
+     "evidence": "Excel, QuickBooks, project management, leadership, forecasting, SQL, stakeholder management"
+    },
+    {
+     "skill": "communication",
+     "evidence": "Responsible for weekly reporting and client communication."
+    }
+   ],
+   "unsupported": [],
+   "needs_clarification": []
+  },
+  "keywords": {
+   "present": [
+    "sql",
+    "forecasting",
+    "excel",
+    "quickbooks",
+    "project management",
+    "stakeholder management",
+    "operations",
+    "leadership",
+    "communication"
+   ],
+   "unclear_terms": [],
+   "suggested_terms": []
+  },
+  "education": {
+   "findings": [
+    {
+     "type": "positive",
+     "title": "Education section found",
+     "detail": "Education is clearly labelled.",
+     "evidence": "Education",
+     "section": "Education"
+    }
+   ]
+  },
+  "action_plan": {
+   "critical": [],
+   "high": [
+    {
+     "action": "Replace duty-style wording",
+     "why": "2 statement(s) describe duties, not results.",
+     "evidence": "Responsible for weekly reporting and client communication."
+    }
+   ],
+   "medium": [],
+   "optional": [
+    {
+     "action": "Tailor your CV to each job",
+     "why": "Use the Job Matcher to compare against a specific role.",
+     "evidence": "Not found in CV"
+    }
+   ]
+  }
+ },
+ "jd_report": {
+  "job_title": "Finance Manager",
+  "responsibilities": [],
+  "qualifications": [],
+  "experience_required": "5+ years",
+  "technical_skills": [
+   "accounting",
+   "forecasting"
+  ],
+  "tools": [
+   "excel",
+   "tableau",
+   "quickbooks"
+  ],
+  "industry_knowledge": [],
+  "requirements": [
+   {
+    "requirement": "accounting",
+    "priority": "preferred",
+    "status": "not_found",
+    "evidence": "Not found in CV",
+    "note": "Not found in the CV — this does not mean you lack it."
+   },
+   {
+    "requirement": "forecasting",
+    "priority": "preferred",
+    "status": "matched",
+    "evidence": "Operations leader with 9+ years of experience in staffing and service businesses, skilled in stakeholder management, forecasting and process improvement.",
+    "note": "Supported by CV text."
+   },
+   {
+    "requirement": "excel",
+    "priority": "preferred",
+    "status": "matched",
+    "evidence": "Built an Excel and QuickBooks forecasting model that improved cash collection by 18%.",
+    "note": "Supported by CV text."
+   },
+   {
+    "requirement": "tableau",
+    "priority": "preferred",
+    "status": "not_found",
+    "evidence": "Not found in CV",
+    "note": "Not found in the CV — this does not mean you lack it."
+   },
+   {
+    "requirement": "quickbooks",
+    "priority": "preferred",
+    "status": "matched",
+    "evidence": "Built an Excel and QuickBooks forecasting model that improved cash collection by 18%.",
+    "note": "Supported by CV text."
+   },
+   {
+    "requirement": "5+ years of experience",
+    "priority": "mandatory",
+    "status": "cannot_assess",
+    "evidence": "Not found in CV",
+    "note": "Years of experience are estimated from dates; please check yourself."
+   }
+  ],
+  "missing_keywords": [
+   {
+    "keyword": "accounting",
+    "note": "If you have experience with this, make it explicit in your CV."
+   },
+   {
+    "keyword": "tableau",
+    "note": "If you have experience with this, make it explicit in your CV."
+   }
+  ],
+  "experience_gaps": [],
+  "transferable_skills": [],
+  "recommendations": [
+   {
+    "action": "If you have experience with accounting, mention it clearly.",
+    "why": "The job description asks for it and it was not found in your CV."
+   },
+   {
+    "action": "If you have experience with tableau, mention it clearly.",
+    "why": "The job description asks for it and it was not found in your CV."
+   }
+  ],
+  "summary": "3 of 5 keyword requirements found in your CV. This was checked with WorkIntel's built-in keyword matcher."
+ },
+ "overall_score": 77,
+ "jd_score": 60
+}

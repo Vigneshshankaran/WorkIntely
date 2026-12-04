@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import CtaBanner from './components/CtaBanner';
@@ -19,6 +19,9 @@ import IndustryStaffingPage from './pages/IndustryStaffingPage';
 import NotFoundPage from './pages/NotFoundPage';
 import SiteJsonLd from './components/SiteJsonLd';
 
+/* Loaded only when someone opens the CV checker, so it adds nothing to the other pages. */
+const CvCheckerPage = lazy(() => import('./pages/cv/CvCheckerPage'));
+
 /* Scrolls to top on route change, or to the anchor when a hash is present
    (makes cross-page links like /#modules work). */
 function ScrollManager() {
@@ -33,8 +36,16 @@ function ScrollManager() {
     /* A newly-mounted page's images/fonts can still be settling layout height
        right at commit time; a tick lets that finish before we measure the
        target's position. */
+    /* getElementById, not querySelector: auth providers return to the page with a
+       token in the hash (#access_token=…), which isn't a valid CSS selector. */
     const timer = window.setTimeout(() => {
-      document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      let id = hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        /* keep the raw value */
+      }
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 50);
 
     return () => window.clearTimeout(timer);
@@ -51,6 +62,7 @@ export default function App() {
         <SiteJsonLd />
         <Header />
         <main>
+          <Suspense fallback={null}>
           <Routes>
             {/* The index is what the navbar's "Platform" item points to. */}
             <Route path="/" element={<HomePage />} />
@@ -86,8 +98,11 @@ export default function App() {
             />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            {/* Free CV Checker — linked from the footer only. */}
+            <Route path="/cv-checker" element={<CvCheckerPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
+          </Suspense>
         </main>
 
         {/* CTA Banner Above Footer */}
