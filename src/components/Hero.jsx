@@ -123,6 +123,10 @@ export default function Hero() {
             <span>Explore WiPeople</span>
             <ArrowRight size={16} />
           </Link>
+          <Link to="/cv-checker" className="btn btn-secondary">
+            <span>Free CV Checker</span>
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
     </section>
