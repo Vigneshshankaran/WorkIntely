@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useForm } from '@formspree/react';
 import Logo from './Logo';
 import { MARKETING_EMAIL } from '../data/pricingPlans';
-import { trackEvent } from '../lib/analytics';
+import { trackEvent, trackingAvailable, openCookieSettings } from '../lib/analytics';
 import './Footer.css';
 
 /* Reuses the general contact form (see ContactPage.jsx) — a newsletter
@@ -167,6 +167,12 @@ export default function Footer() {
             <a href="#privacy">Privacy</a>
             <span>•</span>
             <a href="#terms">Terms</a>
+            {trackingAvailable && (
+              <>
+                <span>•</span>
+                <button type="button" className="legal-link-btn" onClick={openCookieSettings}>Cookie settings</button>
+              </>
+            )}
           </div>
         </div>
 

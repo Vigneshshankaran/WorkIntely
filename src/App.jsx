@@ -19,6 +19,7 @@ import IndustryStaffingPage from './pages/IndustryStaffingPage';
 import NotFoundPage from './pages/NotFoundPage';
 import SiteJsonLd from './components/SiteJsonLd';
 import AnalyticsTracker from './components/AnalyticsTracker';
+import CookieBanner from './components/CookieBanner';
 
 /* Scrolls to top on route change, or to the anchor when a hash is present
    (makes cross-page links like /#modules work). */
@@ -96,6 +97,7 @@ export default function App() {
         <CtaBanner />
         
         <Footer />
+        <CookieBanner />
       </div>
     </Router>
   );
