@@ -233,8 +233,18 @@
   text-decoration: none;
 }
 
-.legal-links a:hover {
+.legal-links a:hover,
+.legal-link-btn:hover {
   color: var(--white);
+}
+
+.legal-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--ondark-faint);
+  cursor: pointer;
 }
 
 @media (max-width: 868px) {
