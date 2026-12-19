@@ -1,0 +1,55 @@
+/* ==========================================================================
+   CV illustration (CvStickyNote.css) — a small pinned CV page on the right
+   side of the hero, next to the paragraph. No box, no button shape.
+   ========================================================================== */
+
+.cv-note-slot {
+  position: absolute;
+  top: 50%;
+  right: 48px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+
+.cv-note {
+  display: inline-flex;
+  line-height: 0;
+  border-radius: 8px;
+}
+
+.cv-note-art {
+  width: 84px;
+  height: 84px;
+  overflow: visible;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
+  transition: transform 0.25s ease;
+}
+
+.cv-art-cv {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  fill: #1f2d52;
+}
+
+.cv-note:hover .cv-note-art { transform: translateY(-3px) rotate(2deg); }
+.cv-note:focus-visible { outline: 2px solid #c9b0ff; outline-offset: 4px; }
+
+/* Phones and small tablets: the text fills the width, so the illustration moves
+   below the buttons, centred (the copy block steps aside so it can sit last). */
+@media (max-width: 768px) {
+  .hero-container-overlay .hero-copy-block { display: contents; }
+  .cv-note-slot {
+    position: static;
+    transform: none;
+    order: 10;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .cv-note-art { width: 64px; height: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-note-art { transition: none; }
+}

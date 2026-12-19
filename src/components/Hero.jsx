@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
+import CvStickyNote from './CvStickyNote';
 import './Hero.css';
 import realHumanRobotBg from '../assets/real_human_robot_bg.webp';
 
@@ -99,18 +100,23 @@ export default function Hero() {
           <span className="purple-highlight-text gradient-shimmer-all">organisations work smarter</span>
         </h1>
 
-        {/* Description */}
-        <p className="hero-desc-light">
-          starting with talent management and expanding across the enterprise
-        </p>
+        {/* Paragraph + CV Checker illustration on its right */}
+        <div className="hero-copy-block">
+          {/* Description */}
+          <p className="hero-desc-light">
+            starting with talent management and expanding across the enterprise
+          </p>
 
-        {/* Dynamic Typewriter Tagline */}
-        <div className="hero-typewriter-tagline">
-          The intelligent platform for{' '}
-          <span className={`purple-highlight-text typewriter-wrap ${fadeState}`}>
-            <span className="gradient-shimmer-all">{displayText}</span>
-            <span className="typewriter-cursor">|</span>
-          </span>
+          {/* Dynamic Typewriter Tagline */}
+          <div className="hero-typewriter-tagline">
+            The intelligent platform for{' '}
+            <span className={`purple-highlight-text typewriter-wrap ${fadeState}`}>
+              <span className="gradient-shimmer-all">{displayText}</span>
+              <span className="typewriter-cursor">|</span>
+            </span>
+          </div>
+
+          <CvStickyNote />
         </div>
 
         {/* CTA Actions */}
