@@ -95,7 +95,6 @@ export default function Footer() {
               <ul className="promora-links">
                 <li><Link to="/WiTalents">WiTalents</Link></li>
                 <li><Link to="/WiPeople">WiPeople</Link></li>
-                <li><Link to="/cv-checker">Free CV Checker</Link></li>
               </ul>
             </div>
 

@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import Logo from './Logo';
-import { trackEvent } from '../lib/analytics';
 import './Header.css';
 
 /* Nav menus. */
@@ -107,7 +106,6 @@ export default function Header() {
         <nav className="nav-menu" aria-label="Primary">
           <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Platform</NavLink>
           <NavDropdown id="product" label="Product" items={productLinks} />
-          <NavLink to="/cv-checker" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={() => trackEvent('cv_checker_click', { location: 'navbar' })}>CV Checker</NavLink>
           <NavLink to="/pricing" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Pricing</NavLink>
           <NavLink to="/about" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>About Us</NavLink>
           <NavDropdown id="resources" label="Resources" items={resourceLinks} />
@@ -147,7 +145,6 @@ export default function Header() {
             </NavLink>
           ))}
 
-          <NavLink to="/cv-checker" className="mobile-link" onClick={() => setOpen(false)}>CV Checker</NavLink>
           <NavLink to="/pricing" className="mobile-link" onClick={() => setOpen(false)}>Pricing</NavLink>
           <NavLink to="/about" className="mobile-link" onClick={() => setOpen(false)}>About Us</NavLink>
 

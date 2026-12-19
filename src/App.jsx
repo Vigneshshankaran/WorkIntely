@@ -86,7 +86,12 @@ export default function App() {
             />
             <Route
               path="/candidate-login"
-              element={<ComingSoonPage title="Candidate Login Coming Soon" />}
+              element={
+                <ComingSoonPage
+                  title="Candidate Login Coming Soon"
+                  extraAction={{ to: '/cv-checker', label: 'Free CV Checker', trackLocation: 'candidate_login' }}
+                />
+              }
             />
             <Route
               path="/login"
