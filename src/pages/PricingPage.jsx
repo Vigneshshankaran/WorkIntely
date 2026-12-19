@@ -4,6 +4,7 @@ import { ArrowRight, Check, Sparkles, Plus, CheckCircle, AlertCircle } from 'luc
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Seo from '../components/Seo';
+import { trackEvent } from '../lib/analytics';
 import { faqPageJsonLd } from '../data/structuredData';
 import {
   pricingProducts,
@@ -36,6 +37,10 @@ export default function PricingPage() {
   const [openFaqId, setOpenFaqId] = useState(pricingFaqs[0].id);
   const [form, setForm] = useState(emptyForm);
   const [state, handleFormspreeSubmit] = useForm(FORMSPREE_FORM_ID);
+
+  useEffect(() => {
+    if (state.succeeded) trackEvent('generate_lead', { form_name: 'pricing' });
+  }, [state.succeeded]);
   const plansRef = useRef(null);
   const isFirstRender = useRef(true);
 

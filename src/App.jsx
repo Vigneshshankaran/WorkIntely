@@ -18,6 +18,7 @@ import IndustryCorporatePage from './pages/IndustryCorporatePage';
 import IndustryStaffingPage from './pages/IndustryStaffingPage';
 import NotFoundPage from './pages/NotFoundPage';
 import SiteJsonLd from './components/SiteJsonLd';
+import AnalyticsTracker from './components/AnalyticsTracker';
 
 /* Scrolls to top on route change, or to the anchor when a hash is present
    (makes cross-page links like /#modules work). */
@@ -48,6 +49,7 @@ export default function App() {
     <Router>
       <div className="workintel-app">
         <ScrollManager />
+        <AnalyticsTracker />
         <SiteJsonLd />
         <Header />
         <main>
