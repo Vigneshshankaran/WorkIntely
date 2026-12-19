@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import './Hero.css';
+import { trackEvent } from '../lib/analytics';
 import realHumanRobotBg from '../assets/real_human_robot_bg.webp';
 
 export default function Hero() {
@@ -123,7 +124,7 @@ export default function Hero() {
             <span>Explore WiPeople</span>
             <ArrowRight size={16} />
           </Link>
-          <Link to="/cv-checker" className="btn btn-secondary">
+          <Link to="/cv-checker" className="btn btn-secondary" onClick={() => trackEvent('cv_checker_click', { location: 'hero' })}>
             <span>Free CV Checker</span>
             <ArrowRight size={16} />
           </Link>

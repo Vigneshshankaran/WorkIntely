@@ -12,8 +12,10 @@ function devApi() {
     apply: 'serve',
     configureServer(server) {
       const env = loadEnv(server.config.mode, process.cwd(), '')
+      /* Server-side keys only. VITE_ settings are Vite's own job — copying them here
+         would leave a removed one stuck in memory across dev-server restarts. */
       for (const [key, value] of Object.entries(env)) {
-        if (process.env[key] === undefined) process.env[key] = value
+        if (!key.startsWith('VITE_') && process.env[key] === undefined) process.env[key] = value
       }
 
       server.middlewares.use(async (req, res, next) => {

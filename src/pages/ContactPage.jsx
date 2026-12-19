@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm, ValidationError } from '@formspree/react';
 import { Mail, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import Seo from '../components/Seo';
 import { GENERAL_EMAIL } from '../data/pricingPlans';
+import { trackEvent } from '../lib/analytics';
 import './ContactPage.css';
 
 /* Set in Vercel (and a local .env.local) once you have a Formspree form —
@@ -23,6 +24,10 @@ export default function ContactPage() {
   });
 
   const notConfigured = !FORMSPREE_FORM_ID;
+
+  useEffect(() => {
+    if (state.succeeded) trackEvent('generate_lead', { form_name: 'contact' });
+  }, [state.succeeded]);
 
   return (
     <section className="contact-page section-1440">

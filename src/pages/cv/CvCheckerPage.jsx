@@ -4,6 +4,7 @@ import Seo from '../../components/Seo';
 import ReportView from './ReportView';
 import { MAX_CV_BYTES } from '../../lib/cv/labels';
 import { GENERAL_EMAIL } from '../../data/pricingPlans';
+import { trackEvent } from '../../lib/analytics';
 import './CvChecker.css';
 
 /* Local UI preview with no server or keys (src/lib/cv/demo.js). Dev server only —
@@ -201,6 +202,7 @@ export default function CvCheckerPage() {
     setStartedAt(Date.now());
     setPhase('working');
     setError('');
+    trackEvent('cv_check_started', { has_job_description: Boolean(jobDescription) });
 
     let result;
     try {
@@ -213,10 +215,16 @@ export default function CvCheckerPage() {
     }
 
     if (result.ok) {
+      trackEvent('cv_check_completed', {
+        has_job_description: Boolean(jobDescription),
+        score: result.analysis.overall_score,
+        report_type: result.analysis.validation?.engine === 'offline' ? 'basic' : 'ai'
+      });
       setAnalysis(result.analysis);
       setPhase('done');
       window.scrollTo({ top: 0 });
     } else {
+      trackEvent('cv_check_failed');
       setError(result.error || 'Something went wrong. Please try again.');
       setPhase('form');
     }

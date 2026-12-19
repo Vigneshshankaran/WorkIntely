@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileCheck2, ScanSearch, ShieldCheck } from 'lucide-react';
+import { trackEvent } from '../lib/analytics';
 import './CvCheckerPromo.css';
 
 const POINTS = [
@@ -44,7 +45,7 @@ export default function CvCheckerPromo() {
               })}
             </ul>
 
-            <Link to="/cv-checker" className="btn btn-primary cv-promo-btn">
+            <Link to="/cv-checker" className="btn btn-primary cv-promo-btn" onClick={() => trackEvent('cv_checker_click', { location: 'homepage_section' })}>
               <span>Check my CV — it&apos;s free</span>
               <ArrowRight size={16} />
             </Link>

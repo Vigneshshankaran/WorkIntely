@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from '@formspree/react';
 import Logo from './Logo';
 import { MARKETING_EMAIL } from '../data/pricingPlans';
+import { trackEvent } from '../lib/analytics';
 import './Footer.css';
 
 /* Reuses the general contact form (see ContactPage.jsx) — a newsletter
@@ -13,6 +14,10 @@ const FORMSPREE_FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID;
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [state, handleFormspreeSubmit] = useForm(FORMSPREE_FORM_ID);
+
+  useEffect(() => {
+    if (state.succeeded) trackEvent('generate_lead', { form_name: 'newsletter' });
+  }, [state.succeeded]);
 
   const handleSubscribe = (e) => {
     if (!FORMSPREE_FORM_ID) {
