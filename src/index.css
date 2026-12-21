@@ -329,3 +329,10 @@ a {
   text-transform: uppercase;
   color: var(--ink-muted);
 }
+
+/* Safety net: pictures and videos never grow wider than their container,
+   so a new page cannot push the layout sideways on a small screen. */
+img,
+video {
+  max-width: 100%;
+}
