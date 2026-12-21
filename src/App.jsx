@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import CtaBanner from './components/CtaBanner';
@@ -20,6 +20,10 @@ import NotFoundPage from './pages/NotFoundPage';
 import SiteJsonLd from './components/SiteJsonLd';
 import AnalyticsTracker from './components/AnalyticsTracker';
 import CookieBanner from './components/CookieBanner';
+
+/* Blog pages load only when someone opens the blog. */
+const BlogPage = lazy(() => import('./pages/blog/BlogPage'));
+const BlogPostPage = lazy(() => import('./pages/blog/BlogPostPage'));
 
 /* Scrolls to top on route change, or to the anchor when a hash is present
    (makes cross-page links like /#modules work). */
@@ -54,6 +58,7 @@ export default function App() {
         <SiteJsonLd />
         <Header />
         <main>
+          <Suspense fallback={null}>
           <Routes>
             {/* The index is what the navbar's "Platform" item points to. */}
             <Route path="/" element={<HomePage />} />
@@ -89,8 +94,11 @@ export default function App() {
             />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
+          </Suspense>
         </main>
 
         {/* CTA Banner Above Footer */}
