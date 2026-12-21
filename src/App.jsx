@@ -23,6 +23,9 @@ import CookieBanner from './components/CookieBanner';
 
 /* Loaded only when someone opens the CV checker, so it adds nothing to the other pages. */
 const CvCheckerPage = lazy(() => import('./pages/cv/CvCheckerPage'));
+/* Blog pages load only when someone opens the blog. */
+const BlogPage = lazy(() => import('./pages/blog/BlogPage'));
+const BlogPostPage = lazy(() => import('./pages/blog/BlogPostPage'));
 
 /* Scrolls to top on route change, or to the anchor when a hash is present
    (makes cross-page links like /#modules work). */
@@ -108,6 +111,8 @@ export default function App() {
             <Route path="/contact" element={<ContactPage />} />
             {/* Free CV Checker — linked from the footer only. */}
             <Route path="/cv-checker" element={<CvCheckerPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
           </Suspense>

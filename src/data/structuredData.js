@@ -72,3 +72,31 @@ export function breadcrumbJsonLd(items) {
     }))
   };
 }
+
+/* Blog article schema. Feeds Google's article understanding and answer engines. */
+export function articleJsonLd({ title, description, path, datePublished, authorName, keywords }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished,
+    ...(keywords ? { keywords } : {}),
+    author: { '@type': 'Organization', name: authorName },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    mainEntityOfPage: `${SITE_URL}${path}`
+  };
+}
+
+/* Question-and-answer data from an article's "Common questions" section. */
+export function faqJsonLd(faq) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer }
+    }))
+  };
+}
