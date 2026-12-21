@@ -102,6 +102,7 @@ export default function Footer() {
               <h4 className="promora-col-title">Company</h4>
               <ul className="promora-links">
                 <li><Link to="/about">About Us</Link></li>
+                <li><Link to="/blog">Blog</Link></li>
                 <li><Link to="/about#difference">What Makes WorkIntel Different?</Link></li>
                 <li><Link to="/contact">Connect Wi</Link></li>
               </ul>
