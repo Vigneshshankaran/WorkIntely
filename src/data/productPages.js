@@ -97,6 +97,9 @@ const draftProduct = (name, icon, tagline, image, imageAlt) => ({
 export const productPages = {
   WiTalents: {
     name: 'Wi Talents',
+    seoTitle: 'Wi Talents — AI-Powered Hiring Platform',
+    seoDescription:
+      'Wi Talents is an AI-powered hiring platform that automates CV screening, interviews and recruiter productivity, so agencies and HR teams hire faster.',
     eyebrow: 'Wi Talents',
     icon: UserPlus,
     tagline: 'Attract and hire top talent faster with AI-assisted recruiting pipelines.',
@@ -175,6 +178,9 @@ export const productPages = {
   /* Slider content from the WiPeople website-content document. */
   WiPeople: {
     name: 'Wi People',
+    seoTitle: 'Wi People — HR System of Record',
+    seoDescription:
+      'Wi People is a lightweight HR system and one system of record for every employee: team directory, documents, onboarding tasks, announcements and fast answers.',
     eyebrow: 'Wi People',
     icon: Users,
     tagline: 'One centralized system of record for every employee, everywhere.',
@@ -258,6 +264,9 @@ export const productPages = {
   /* Slider content from the WiBooks Overview — Intelligence & Automation document. */
   WiBooks: {
     name: 'Wi Books',
+    seoTitle: 'Wi Books — Accounting, Billing & Collections',
+    seoDescription:
+      'Wi Books turns approved hours and delivered work into invoiced revenue and collected cash, with accounting, billing and collections built on intelligent automation.',
     eyebrow: 'Wi Books',
     icon: Wallet,
     tagline: 'Optimize financial planning, accounting, and expense operations.',

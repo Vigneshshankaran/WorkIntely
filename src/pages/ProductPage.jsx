@@ -124,13 +124,13 @@ export default function ProductPage({ productId }) {
     <div className="wt-page">
 
       <Seo
-        title={product.name}
-        description={product.tagline}
+        title={product.seoTitle || product.name}
+        description={product.seoDescription || product.tagline}
         path={`/${productId}`}
         noindex={!!product.isDraft}
         jsonLd={product.isDraft ? undefined : softwareApplicationJsonLd({
           name: product.name,
-          description: product.tagline,
+          description: product.seoDescription || product.tagline,
           path: `/${productId}`
         })}
       />

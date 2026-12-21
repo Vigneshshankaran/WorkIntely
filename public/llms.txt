@@ -1,0 +1,22 @@
+# WorkIntel
+
+> WorkIntel is an AI-powered talent management platform that unifies hiring, people data, learning and performance into one system. Its products are Wi Talents (AI-powered hiring), Wi People (HR system of record) and Wi Books (accounting, billing and collections).
+
+## Products
+- [Wi Talents](https://www.workintel.ai/WiTalents): AI-powered hiring platform that automates CV screening, interviews and recruiter productivity.
+- [Wi People](https://www.workintel.ai/WiPeople): Lightweight HR system and one system of record for every employee.
+- [Wi Books](https://www.workintel.ai/WiBooks): Accounting, billing and collections with intelligent automation.
+- [Pricing](https://www.workintel.ai/pricing): Basic, Standard and Premium plans, with answers to common pricing questions.
+
+## Solutions
+- [Corporate companies](https://www.workintel.ai/Corporate)
+- [Educational institutes](https://www.workintel.ai/Institution)
+- [Staffing companies](https://www.workintel.ai/Staffing)
+
+## Blog
+- [How to Use AI in Recruitment Without Losing the Human Touch](https://www.workintel.ai/blog/ai-in-recruitment): A practical AI recruitment roadmap with human oversight.
+- [What Is a Talent Intelligence Platform?](https://www.workintel.ai/blog/talent-intelligence-platform): How a talent intelligence platform differs from an ATS or HR system, and how to connect hiring to people operations.
+
+## Company
+- [About WorkIntel](https://www.workintel.ai/about)
+- [Contact](https://www.workintel.ai/contact)

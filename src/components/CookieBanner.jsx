@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import {
   CONSENT_EVENT,
   OPEN_SETTINGS_EVENT,
@@ -13,6 +13,13 @@ import './CookieBanner.css';
 export default function CookieBanner() {
   const [consent, setConsentState] = useState(getConsent);
   const [reopened, setReopened] = useState(false);
+  /* False while the page is built into HTML and on the very first browser render,
+     so the pre-built page always matches; the banner then appears right after. */
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
     const sync = () => {
@@ -28,7 +35,7 @@ export default function CookieBanner() {
     };
   }, []);
 
-  if (!trackingAvailable || (consent && !reopened)) return null;
+  if (!mounted || !trackingAvailable || (consent && !reopened)) return null;
 
   return (
     <div className="cookie-banner" role="dialog" aria-label="Cookie preferences" aria-live="polite">

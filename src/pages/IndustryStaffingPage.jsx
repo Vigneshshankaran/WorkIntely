@@ -68,7 +68,7 @@ export default function IndustryStaffingPage() {
           indigo→blue wash, orange glow, and a pipeline-chain motif), built
           as real markup rather than an embedded image. */}
       <Seo
-        title="WorkIntel for Staffing Companies"
+        title="Software for Staffing Companies"
         description={hero.description}
         path="/Staffing"
       />

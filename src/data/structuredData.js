@@ -1,7 +1,7 @@
 /* JSON-LD factories. Kept separate from Seo.jsx so each page only builds the
    schema types it actually needs. */
 
-import { SITE_URL, SITE_NAME } from '../components/Seo';
+import { SITE_URL, SITE_NAME } from '../lib/seoHead';
 
 export const organizationJsonLd = {
   '@context': 'https://schema.org',
@@ -74,18 +74,43 @@ export function breadcrumbJsonLd(items) {
 }
 
 /* Blog article schema. Feeds Google's article understanding and answer engines. */
-export function articleJsonLd({ title, description, path, datePublished, authorName, keywords, image }) {
+export function articleJsonLd({ title, description, path, datePublished, dateModified, authorName, keywords, image, section }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: title,
     description,
     datePublished,
+    dateModified: dateModified || datePublished,
+    inLanguage: 'en',
+    ...(section ? { articleSection: section } : {}),
     ...(keywords ? { keywords } : {}),
-    ...(image ? { image } : {}),
-    author: { '@type': 'Organization', name: authorName },
+    ...(image ? { image: [image] } : {}),
+    author: { '@type': 'Organization', name: authorName, url: SITE_URL },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/wi%20Logo%20(1).png` }
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${path}` }
+  };
+}
+
+/* The blog's front page, listing its articles. */
+export function blogJsonLd(posts) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: `${SITE_NAME} Blog`,
+    url: `${SITE_URL}/blog`,
     publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-    mainEntityOfPage: `${SITE_URL}${path}`
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      url: `${SITE_URL}/blog/${p.slug}`,
+      datePublished: p.date
+    }))
   };
 }
 

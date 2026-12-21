@@ -5,7 +5,7 @@ import Seo, { SITE_URL } from '../../components/Seo';
 import NotFoundPage from '../NotFoundPage';
 import BlogCover from './BlogCover';
 import { blogPosts, getPostBySlug } from '../../data/blogPosts';
-import { articleJsonLd, faqJsonLd } from '../../data/structuredData';
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../../data/structuredData';
 import { trackEvent } from '../../lib/analytics';
 import { formatDate, getFaq, getToc, initials, readMinutes, withHeadingIds } from '../../lib/blog';
 import './Blog.css';
@@ -180,7 +180,15 @@ function Article({ post }) {
         description={post.excerpt}
         path={path}
         image={post.ogImage ? `${SITE_URL}${post.ogImage}` : undefined}
+        type="article"
+        publishedTime={post.date}
+        section={post.category}
         jsonLd={[
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Blog', path: '/blog' },
+            { name: post.title, path }
+          ]),
           articleJsonLd({
             title: post.title,
             description: post.excerpt,
@@ -188,6 +196,7 @@ function Article({ post }) {
             datePublished: post.date,
             authorName: post.author.name,
             keywords: post.keywords,
+            section: post.category,
             image: post.ogImage ? `${SITE_URL}${post.ogImage}` : undefined
           }),
           ...(faq.length ? [faqJsonLd(faq)] : [])

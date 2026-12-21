@@ -32,8 +32,8 @@ export default function ContactPage() {
   return (
     <section className="contact-page section-1440">
       <Seo
-        title="Contact Us"
-        description="Tell us about your team and we'll show you how WorkIntel fits your talent management needs."
+        title="Contact WorkIntel"
+        description="Tell us about your team and we'll show you how WorkIntel's hiring, people and performance tools fit your talent management needs. We reply within one business day."
         path="/contact"
       />
       <div className="container">

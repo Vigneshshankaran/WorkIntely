@@ -49,9 +49,10 @@ function ScrollManager() {
   return null;
 }
 
-export default function App() {
+/* Everything inside the router. Split out so the build can render it with a
+   server-side router (see src/entry-server.jsx). */
+export function AppContent() {
   return (
-    <Router>
       <div className="workintel-app">
         <ScrollManager />
         <AnalyticsTracker />
@@ -107,6 +108,13 @@ export default function App() {
         <Footer />
         <CookieBanner />
       </div>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <AppContent />
     </Router>
   );
 }

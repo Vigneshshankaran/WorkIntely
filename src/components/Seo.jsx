@@ -1,20 +1,29 @@
 import { useEffect } from 'react';
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  recordPageSeo,
+  resolveSeo
+} from '../lib/seoHead';
 
-/* Per-page head management for a client-side-only React app. No SSR, so this
-   runs after mount — fine for Google (it executes JS) but worth knowing: any
-   crawler or answer engine that reads only the raw HTML response won't see
-   these tags. That gap is closed by adding static prerendering later, not by
-   anything this component can do at runtime. */
+/* Per-page head management.
 
-export const SITE_NAME = 'WorkIntel';
-export const SITE_URL = 'https://www.workintel.ai';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.png`;
-export const DEFAULT_DESCRIPTION =
-  'WorkIntel is the AI-powered talent management platform that unifies hiring, people data, learning, and performance into one intelligent system.';
+   At build time every page is turned into plain HTML (scripts/prerender.mjs),
+   and this component hands its details over so they land in the page's <head>
+   from the first response — which is what search engines, link previews and AI
+   crawlers read. In the browser it keeps the same tags up to date as visitors
+   move between pages. */
+
+export { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, DEFAULT_DESCRIPTION };
 
 function upsertMeta(attr, key, content) {
-  if (!content) return;
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!content) {
+    if (el) el.remove();
+    return;
+  }
   if (!el) {
     el = document.createElement('meta');
     el.setAttribute(attr, key);
@@ -40,43 +49,51 @@ function upsertLink(rel, href) {
  * @param {string} [image] - Absolute URL for social previews; falls back to the site default.
  * @param {boolean} [noindex] - Set true for thin/placeholder/utility pages that shouldn't be indexed.
  * @param {object|object[]} [jsonLd] - One or more JSON-LD objects to inject as <script> tags.
+ * @param {'website'|'article'} [type] - Open Graph type; blog posts use 'article'.
+ * @param {string} [publishedTime] - ISO date, for articles.
+ * @param {string} [section] - Article category, for articles.
  */
-export default function Seo({ title, description, path = '/', image, noindex = false, jsonLd }) {
+export default function Seo({
+  title,
+  description,
+  path = '/',
+  image,
+  noindex = false,
+  jsonLd,
+  type = 'website',
+  publishedTime,
+  section
+}) {
+  /* On the server (while pages are being built) there is no window: pass the
+     details to the build instead of touching the document. */
+  if (typeof window === 'undefined') {
+    recordPageSeo({ title, description, path, image, noindex, jsonLd, type, publishedTime, section });
+  }
+
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — AI-Powered Talent Management`;
-    const desc = description || DEFAULT_DESCRIPTION;
-    const url = `${SITE_URL}${path}`;
-    const ogImage = image || DEFAULT_OG_IMAGE;
+    const s = resolveSeo({ title, description, path, image, noindex, type, publishedTime, section });
 
-    document.title = fullTitle;
+    document.title = s.fullTitle;
 
-    upsertMeta('name', 'description', desc);
-    upsertMeta('property', 'og:title', fullTitle);
-    upsertMeta('property', 'og:description', desc);
-    upsertMeta('property', 'og:url', url);
-    upsertMeta('property', 'og:image', ogImage);
-    upsertMeta('name', 'twitter:title', fullTitle);
-    upsertMeta('name', 'twitter:description', desc);
-    upsertMeta('name', 'twitter:image', ogImage);
+    upsertMeta('name', 'description', s.description);
+    upsertMeta('name', 'robots', s.robots);
+    upsertMeta('property', 'og:type', s.type);
+    upsertMeta('property', 'og:title', s.fullTitle);
+    upsertMeta('property', 'og:description', s.description);
+    upsertMeta('property', 'og:url', s.url);
+    upsertMeta('property', 'og:image', s.image);
+    upsertMeta('property', 'article:published_time', s.publishedTime);
+    upsertMeta('property', 'article:section', s.section);
+    upsertMeta('name', 'twitter:title', s.fullTitle);
+    upsertMeta('name', 'twitter:description', s.description);
+    upsertMeta('name', 'twitter:image', s.image);
 
-    upsertLink('canonical', url);
-
-    let robotsEl = document.head.querySelector('meta[name="robots"]');
-    if (noindex) {
-      if (!robotsEl) {
-        robotsEl = document.createElement('meta');
-        robotsEl.setAttribute('name', 'robots');
-        document.head.appendChild(robotsEl);
-      }
-      robotsEl.setAttribute('content', 'noindex, nofollow');
-    } else if (robotsEl) {
-      robotsEl.remove();
-    }
+    upsertLink('canonical', s.url);
 
     /* Scoped to "page" so this never touches the sitewide Organization/WebSite
        schema that SiteJsonLd owns — otherwise whichever effect runs last would
        wipe out the other's tags. */
-    document.querySelectorAll('script[data-seo-jsonld="page"]').forEach((s) => s.remove());
+    document.querySelectorAll('script[data-seo-jsonld="page"]').forEach((el) => el.remove());
     const items = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     items.forEach((obj) => {
       const script = document.createElement('script');
@@ -86,7 +103,7 @@ export default function Seo({ title, description, path = '/', image, noindex = f
       document.head.appendChild(script);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [title, description, path, image, noindex, JSON.stringify(jsonLd)]);
+  }, [title, description, path, image, noindex, type, publishedTime, section, JSON.stringify(jsonLd)]);
 
   return null;
 }

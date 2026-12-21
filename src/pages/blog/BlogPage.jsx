@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Clock } from 'lucide-react';
 import Seo from '../../components/Seo';
+import { blogJsonLd } from '../../data/structuredData';
 import BlogCover from './BlogCover';
 import { blogPosts, blogCategories } from '../../data/blogPosts';
 import { formatDate, readMinutes } from '../../lib/blog';
@@ -78,8 +79,9 @@ export default function BlogPage() {
     <div className="blog-page">
       <Seo
         title="Blog"
-        description="Practical guides and ideas on hiring, people operations, and using AI at work, from the WorkIntel team."
+        description="Practical guides and ideas on hiring, people operations and using AI at work, from the WorkIntel team. Learn how to hire faster and keep the human touch."
         path="/blog"
+        jsonLd={blogJsonLd(blogPosts)}
       />
 
       <section className="blog-hero">

@@ -68,7 +68,7 @@ export default function IndustryEducationPage() {
           same diagonal navy→teal→green wash, purple glow, and a checkmark
           motif, built as real markup rather than an embedded image. */}
       <Seo
-        title="WorkIntel for Educational Institutes"
+        title="Talent Management for Educational Institutes"
         description={hero.description}
         path="/Institution"
       />

@@ -68,7 +68,7 @@ export default function IndustryCorporatePage() {
           indigo→violet wash, purple glow, and a lifecycle-loop motif), built
           as real markup rather than an embedded image. */}
       <Seo
-        title="WorkIntel for Corporate Companies"
+        title="Talent Management for Corporate Companies"
         description={hero.description}
         path="/Corporate"
       />
