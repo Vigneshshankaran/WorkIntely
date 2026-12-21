@@ -40,7 +40,7 @@ function FeaturedCard({ post }) {
   return (
     <article className="blog-featured">
       <Link to={`/blog/${post.slug}`} className="blog-featured-link">
-        <BlogCover post={post} className="blog-featured-cover" />
+        <BlogCover post={post} className="blog-featured-cover" priority />
         <div className="blog-featured-body">
           <span className="blog-tag blog-tag--solid">Featured</span>
           <h2 className="blog-featured-title">{post.title}</h2>

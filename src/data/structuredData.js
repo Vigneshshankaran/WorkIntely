@@ -74,7 +74,7 @@ export function breadcrumbJsonLd(items) {
 }
 
 /* Blog article schema. Feeds Google's article understanding and answer engines. */
-export function articleJsonLd({ title, description, path, datePublished, authorName, keywords }) {
+export function articleJsonLd({ title, description, path, datePublished, authorName, keywords, image }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -82,6 +82,7 @@ export function articleJsonLd({ title, description, path, datePublished, authorN
     description,
     datePublished,
     ...(keywords ? { keywords } : {}),
+    ...(image ? { image } : {}),
     author: { '@type': 'Organization', name: authorName },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
     mainEntityOfPage: `${SITE_URL}${path}`

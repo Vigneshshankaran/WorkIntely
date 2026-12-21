@@ -15,11 +15,19 @@ const ICONS = {
 
 /* The picture area of a card or article. Uses the post's own image when it has
    one, otherwise a flat branded cover so every post still looks finished. */
-export default function BlogCover({ post, className = '' }) {
+export default function BlogCover({ post, className = '', priority = false, describe = false }) {
   if (post.image) {
     return (
       <div className={`blog-cover blog-cover--image ${className}`}>
-        <img src={post.image} alt="" loading="lazy" />
+        <img
+          src={post.image}
+          alt={describe ? post.imageAlt || '' : ''}
+          width="1600"
+          height="1066"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          style={post.imageFocus ? { objectPosition: post.imageFocus } : undefined}
+        />
       </div>
     );
   }

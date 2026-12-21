@@ -13,8 +13,12 @@
      date         'YYYY-MM-DD'
      author       { name, role }
      featured     true on ONE post: it gets the large card at the top
-     image        optional: an imported image file for the cover. Without it the
-                  post shows a branded cover using `cover` below.
+     image        cover photo, a file in public/blog/ (e.g. '/blog/my-post.webp'). Without it
+                  the post shows a branded cover using `cover` below.
+     imageAlt     a short description of the photo, for screen readers
+     imageFocus   which part stays visible when the photo is cropped, e.g. 'center 25%'
+     ogImage      1200x630 picture used when the link is shared (LinkedIn, X, WhatsApp)
+     imageCredit  photographer and source (not shown on the page; kept for the record)
      cover        { tone: 'violet' | 'indigo' | 'plum' | 'slate', icon: see BlogCover.jsx }
      content      the article body, a list of blocks, in order:
                     { type: 'answer', text }         the "short answer" box at the top
@@ -43,6 +47,11 @@ export const blogPosts = [
     date: '2026-12-21',
     featured: true,
     cover: { tone: 'violet', icon: 'sparkles' },
+    image: '/blog/ai-in-recruitment.webp',
+    imageAlt: 'A candidate sits at a meeting-room table with a laptop and notebook open, during a job interview',
+    imageFocus: 'center 25%',
+    ogImage: '/blog/ai-in-recruitment-og.jpg',
+    imageCredit: 'Photo by Tima Miroshnichenko, Pexels (free license)',
     author: { name: 'WorkIntel Team', role: 'Editorial' },
     content: [
       { type: "answer", text: "Use AI to organise candidate information and surface job-related evidence — not to replace a recruiter’s judgment. Start with one role, clear criteria and human review before expanding the workflow." },
@@ -100,6 +109,11 @@ export const blogPosts = [
     category: "People operations",
     date: '2026-12-21',
     cover: { tone: 'indigo', icon: 'users' },
+    image: '/blog/talent-intelligence-platform.webp',
+    imageAlt: 'Three colleagues around a shared table working with laptops and notebooks',
+    imageFocus: 'center 50%',
+    ogImage: '/blog/talent-intelligence-platform-og.jpg',
+    imageCredit: 'Photo by Ivan S, Pexels (free license)',
     author: { name: 'WorkIntel Team', role: 'Editorial' },
     content: [
       { type: "answer", text: "A talent intelligence platform turns information about people, skills and roles into support for workforce decisions. Start by connecting one hiring-to-onboarding handoff, then evaluate whether better information leads to clearer action." },

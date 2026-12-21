@@ -179,6 +179,7 @@ function Article({ post }) {
         title={post.metaTitle || post.title}
         description={post.excerpt}
         path={path}
+        image={post.ogImage ? `${SITE_URL}${post.ogImage}` : undefined}
         jsonLd={[
           articleJsonLd({
             title: post.title,
@@ -186,7 +187,8 @@ function Article({ post }) {
             path,
             datePublished: post.date,
             authorName: post.author.name,
-            keywords: post.keywords
+            keywords: post.keywords,
+            image: post.ogImage ? `${SITE_URL}${post.ogImage}` : undefined
           }),
           ...(faq.length ? [faqJsonLd(faq)] : [])
         ]}
@@ -214,7 +216,7 @@ function Article({ post }) {
       </header>
 
       <div className="container">
-        <BlogCover post={post} className="blog-article-cover" />
+        <BlogCover post={post} className="blog-article-cover" priority describe />
       </div>
 
       <div className="container blog-article-grid">
