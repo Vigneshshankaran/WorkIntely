@@ -11,6 +11,7 @@ const productLinks = [
 ];
 
 const resourceLinks = [
+  { label: 'Blog', to: '/blog' },
   { label: 'Connect Wi', to: '/contact' }
 ];
 
