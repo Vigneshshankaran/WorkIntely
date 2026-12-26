@@ -7,7 +7,7 @@ import { trackEvent } from '../lib/analytics';
 import './AiSummary.css';
 
 /* Floating "Summarize with AI" button. It opens the visitor's chosen assistant
-   with a ready-written question about the page they are on, and offers a demo.
+   with a ready-written question about the page they are on, and offers to book a demo.
    Nothing is sent anywhere until the visitor clicks one of the links. */
 
 /* Pages with real content to summarize (lower case). Blog articles are added
@@ -88,9 +88,9 @@ function Widget({ pathname }) {
           <Link
             to="/contact"
             className="btn btn-primary ai-summary-demo"
-            onClick={() => trackEvent('request_demo_click', { location: 'ai_summary', page_path: pathname })}
+            onClick={() => trackEvent('book_demo_click', { location: 'ai_summary', page_path: pathname })}
           >
-            <span>Request a demo</span>
+            <span>Book Your Demo</span>
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
