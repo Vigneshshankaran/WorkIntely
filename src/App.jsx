@@ -20,6 +20,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import SiteJsonLd from './components/SiteJsonLd';
 import AnalyticsTracker from './components/AnalyticsTracker';
 import CookieBanner from './components/CookieBanner';
+import AiSummary from './components/AiSummary';
 
 /* Loaded only when someone opens the CV checker, so it adds nothing to the other pages. */
 const CvCheckerPage = lazy(() => import('./pages/cv/CvCheckerPage'));
@@ -122,6 +123,7 @@ export default function App() {
         <CtaBanner />
         
         <Footer />
+        <AiSummary />
         <CookieBanner />
       </div>
     </Router>
